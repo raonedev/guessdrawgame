@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "108133620136",
+    "project_id": "my-draw-multiplayer-guess-game",
+    "storage_bucket": "my-draw-multiplayer-guess-game.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:108133620136:android:672e8b8b61010296eea59d",
+        "android_client_info": {
+          "package_name": "com.raonedev.geussthedraw.guessthedraw"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzSZtUYL6EFqQ2D3VgJDqozk-p8TTfRy8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
