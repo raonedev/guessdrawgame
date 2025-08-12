@@ -1,9 +1,10 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:guessthedraw/stateManagement/drawing_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'data/models/drawing_point_model.dart';
-
+import 'firebase_options.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -248,7 +249,9 @@ class _PenWidthSlider extends StatelessWidget {
   }
 }
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(
     ChangeNotifierProvider<DrawingProvider>(
       create: (BuildContext context) => DrawingProvider(),

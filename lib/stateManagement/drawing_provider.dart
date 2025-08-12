@@ -1,12 +1,14 @@
 import 'dart:developer';
+// import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 
 import '../data/models/drawing_point_model.dart';
 
-
 /// [ChangeNotifier] that manages the state of the drawing application,
 /// including the current pen color, pen width, and all drawn paths.
 class DrawingProvider extends ChangeNotifier {
+  // final _db = FirebaseDatabase.instance.ref();
+
   Color _currentPenColor = Colors.black;
   double _currentPenWidth = 5.0;
   final List<DrawingPath> _allPaths = [];
@@ -75,18 +77,14 @@ class DrawingProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> logallValue()async{
+  Future<void> logallValue() async {
     log("allpath length :${_allPaths.length}");
-    _allPaths.map(
-      (e){
-        log("single allpath length :${e.points.length}");
-        e.points.map(
-          (e){
-            log("--> :${e.position}");
-          }
-        ).toList();
-      }
-    ).toList();
+    for (var path in _allPaths) {
+      final positionsString = path.points
+          .map((p) => "${p.position.dx.toStringAsFixed(2)},${p.position.dy.toStringAsFixed(2)}")
+          .join(':');
+      log("points:-------------------> $positionsString");
+    }
   }
 
   /// Clears all drawing paths from the canvas.
@@ -97,9 +95,6 @@ class DrawingProvider extends ChangeNotifier {
   }
 }
 
-
-
-
 /// Represents a continuous path drawn by the user,
 /// consisting of a list of [DrawingPoint]s.
 class DrawingPath {
@@ -108,4 +103,3 @@ class DrawingPath {
   /// Creates a [DrawingPath] with the given list of [points].
   DrawingPath(this.points);
 }
-
